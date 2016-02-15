@@ -4,10 +4,6 @@
 
 ## background
 
-https://git-scm.com/docs/git-credential
-
-https://www.kernel.org/pub/software/scm/git/docs/technical/api-credentials.html
-
 `git-credential-env` is a very small command-line tool to use as a Git credential helper.
 
 From the [Git website](https://git-scm.com/docs/gitcredentials):
