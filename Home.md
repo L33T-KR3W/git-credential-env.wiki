@@ -1,8 +1,8 @@
-# git-credential-env wiki
+# git-credential-env
 
 
 
-## background
+## Background
 
 `git-credential-env` is a very small command-line tool to use as a Git credential helper.
 
@@ -15,14 +15,14 @@ From the [Git website](https://git-scm.com/docs/gitcredentials):
 Git credential helpers are registered like this:
 
 ```bash
-git config --global credential.helper some-helper-to-register
+git config credential.helper some-helper-to-register
 ```
 
 Git credential helpers usually support `get`, `store`, and `erase` operations.  `git-credential-env` only supports the `get` operation.
 
 
 
-## behavior
+## Behavior
 
 Assuming that the following environment variables are defined:
 ```bash
@@ -67,14 +67,14 @@ will output nothing, and the exit status code will be `1`.
 
 
 
-## usage
+## Usage
 
 To install and register **locally**:
 ```bash
 GIT_USER=foo
 GIT_PASS=bar
 npm install git-credential-env
-git config --global credential.helper "$PWD/node_modules/.bin/git-credential-env --username=GIT_USER --password=GIT_PASS"
+git config credential.helper "$PWD/node_modules/.bin/git-credential-env --username=GIT_USER --password=GIT_PASS"
 ```
 
 To install and register **globally**:
@@ -82,21 +82,21 @@ To install and register **globally**:
 GIT_USER=foo
 GIT_PASS=bar
 npm install -g git-credential-env
-git config --global credential.helper "env --username=GIT_USER --password=GIT_PASS"
+git config credential.helper "env --username=GIT_USER --password=GIT_PASS"
 ```
 
 Notice how in the global example, we can omit the `git-credential-` prefix.  This is because Git automatically searches the `$PATH` for any available commands stating with `git-credential-`, and allows you to specify those helpers them without the prefix.
 
 
 
-## alternate method
+## Alternate Method
 
 You can accomplish the same behavior by using an inline bash function:
 
 ```bash
 GIT_USER=foo
 GIT_PASS=bar
-git config --global credential.helper "!f() { echo \"username=${GIT_USER}\\npassword=${GIT_PASS}\"; }; f"
+git config credential.helper "!f() { echo \"username=${GIT_USER}\\npassword=${GIT_PASS}\"; }; f"
 ```
 
 But where's the fun in that?
